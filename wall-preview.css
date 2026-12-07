@@ -1,0 +1,195 @@
+#wall-preview {
+  scroll-margin-top: 8px;
+}
+
+#wall-preview-link {
+  margin-top: 5px;
+}
+
+.wall-preview {
+  border-top: 1px solid var(--line);
+  margin-top: clamp(44px, 7vw, 108px);
+  padding-top: clamp(30px, 5vw, 66px);
+}
+
+.wall-preview__choices {
+  display: grid;
+  align-items: stretch;
+}
+
+.wall-preview__rooms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-block: 21px 18px;
+}
+
+.wall-preview__option {
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  color: var(--ink);
+  min-height: 44px;
+  font-size: .94rem;
+  line-height: 1.3;
+}
+
+.wall-preview__rooms .wall-preview__option {
+  border-color: transparent;
+  border-radius: 999px;
+  padding: 8px 16px;
+  color: var(--muted);
+}
+
+.wall-preview__option:hover {
+  background: #f2f4f7;
+}
+
+.wall-preview__rooms .wall-preview__option[aria-pressed="true"] {
+  color: #fff;
+  background: var(--ink);
+}
+
+.wall-preview__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2.35fr) minmax(230px, 1fr);
+  gap: clamp(24px, 4vw, 60px);
+  align-items: start;
+}
+
+.wall-preview__figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.wall-preview__frame {
+  position: relative;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--silver, #f2f3f4);
+}
+
+.wall-preview__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.wall-preview__status {
+  z-index: 1;
+  padding: 9px 13px;
+  border-radius: 8px;
+  background: #f7f8f9;
+  color: var(--ink);
+  font-size: .875rem;
+}
+
+.wall-preview__legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 4px;
+}
+.wall-preview__zoom { flex: none; }
+
+.wall-preview__caption {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: .85rem;
+  line-height: 1.55;
+}
+
+.wall-preview__controls h3 {
+  margin-bottom: 14px;
+  font-size: clamp(1.13rem, 1.65vw, 1.4rem);
+}
+
+.wall-preview__finishes {
+  gap: 8px;
+}
+
+.wall-preview__finishes .wall-preview__option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px;
+  text-align: start;
+  min-width: 0;
+}
+
+.wall-preview__finishes .wall-preview__option[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px var(--blue);
+  border-color: var(--blue);
+  background: #f4f7fc;
+}
+
+.wall-preview__tile {
+  display: block;
+  flex: 0 0 auto;
+  width: 68px;
+  height: 43px;
+  border-radius: 6px;
+  background: var(--silver, #f2f3f4);
+  object-fit: cover;
+}
+
+.wall-preview__name {
+  padding-inline-end: 3px;
+  overflow-wrap: anywhere;
+}
+
+.wall-preview__name small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+}
+
+.wall-preview__enquire {
+  margin-top: 16px;
+  width: 100%;
+}
+
+@media (max-width: 800px) {
+  .wall-preview__layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .wall-preview__finishes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wall-preview__enquire { width: fit-content; }
+}
+
+@media (max-width: 420px) {
+  .wall-preview__rooms {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+    gap: 3px;
+    margin-block: 13px 12px;
+  }
+  .wall-preview__rooms .wall-preview__option { padding: 5px 4px; font-size: .82rem; text-wrap: balance; }
+  .wall-preview__finishes .wall-preview__option { gap: 8px; font-size: .85rem; }
+  .wall-preview__tile { width: 44px; height: 36px; }
+}
+.wall-preview__catalogue {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(16px, 3vw, 36px);
+  padding: clamp(12px, 2vw, 22px);
+  margin-top: clamp(24px, 4vw, 44px);
+  background: var(--silver);
+  border-radius: var(--radius);
+}
+.wall-preview__catalogue img {
+  width: 100%;
+  aspect-ratio: 2.3;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.wall-preview__catalogue p { margin-top: 8px; color: var(--muted); }
+@media (max-width: 500px) {
+  .wall-preview__catalogue { grid-template-columns: 1fr; gap: 12px; }
+  .wall-preview__catalogue img { aspect-ratio: 1.8; }
+}

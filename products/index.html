@@ -9,10 +9,13 @@
   <link rel="icon" type="image/png" href="/keep/assets/zhongchenghe-icon-v1.png">
 
   <link rel="stylesheet" href="/keep/document-viewer.css?v=38c92c74d7db">
-  <link rel="stylesheet" href="/keep/showroom.css?v=03cf0568880e">
+  <link rel="stylesheet" href="/keep/showroom.css?v=9c1ed7309ba6">
   <script src="/keep/i18n.js?v=8566c992fd1e"></script>
-  <script src="/keep/i18n-content.js?v=6dcec88832fe"></script>
-</head>
+  <script src="/keep/i18n-content.js?v=5b1b640bb3e5"></script>
+<link rel="stylesheet" href="/keep/series-media.css?v=36e55e17ec41">
+      <link rel="stylesheet" href="/keep/series-guide.css?v=ac48601225d6">
+      <link rel="stylesheet" href="/keep/wall-preview.css?v=7f42a8c3b4d2">
+    </head>
 <body id="top" data-page="products" data-page-title="产品中心">
 <a class="skip-link" href="#main-content" data-i18n="跳转至正文">Skip to content</a>
 <header class="header" id="topbar">
@@ -45,19 +48,44 @@
 <section class="collections section-wrap" id="collections" aria-label="Product collections" data-i18n-aria-label="板材产品系列">
   <div class="product-tabs" role="tablist" aria-label="Choose a collection" data-i18n-aria-label="选择产品系列"><button role="tab" type="button" id="tab-spc" data-product="spc" aria-selected="true" aria-controls="product-panel" tabindex="0" data-i18n="SPC 墙板">SPC panels</button><button role="tab" type="button" id="tab-carbon" data-product="carbon" aria-selected="false" aria-controls="product-panel" tabindex="-1" data-i18n="碳晶板材">Carbon crystal</button><button role="tab" type="button" id="tab-grille" data-product="grille" aria-selected="false" aria-controls="product-panel" tabindex="-1" data-i18n="格栅与墙板系列">Grilles &amp; wall panels</button><button role="tab" type="button" id="tab-art" data-product="art" aria-selected="false" aria-controls="product-panel" tabindex="-1" data-i18n="吸音板">Acoustic panels</button></div>
   <p id="products-empty" hidden data-i18n="请在产品画册中查看可选系列。">Browse the product catalogue for available collections.</p>
-  <div class="product-feature" id="product-panel" role="tabpanel" tabindex="0" aria-labelledby="tab-spc">
+  <div id="product-panel" role="tabpanel" tabindex="0" aria-labelledby="tab-spc">
+    <div class="product-feature">
     <figure class="product-figure">
-      <div class="product-image-wrap"><img id="product-image" src="/keep/assets/material-spc-stack.jpg" alt="Stack of SPC wall panel samples" width="904" height="1253" fetchpriority="high"></div>
-      <figcaption class="view-switch" role="group" aria-label="Product image view" data-i18n-aria-label="产品图片视图">
-        <button type="button" data-product-view="sample" aria-pressed="true" data-i18n="板材样品">Material sample</button><button type="button" data-product-view="application" aria-pressed="false" data-i18n="空间效果">In a space</button>
+      <div class="product-image-wrap"><img id="product-image" src="/keep/assets/series-studio/spc-768.jpg" alt="SPC wall panel samples" width="1536" height="1024" fetchpriority="high"></div>
+      
+      <figcaption>
+        <div class="product-gallery-controls">
+          <div class="view-switch" role="group" aria-label="Product images" data-i18n-aria-label="产品图片视图">
+            <button type="button" data-product-view="sample" aria-pressed="true" data-i18n="板材样品">Material sample</button>
+            <button type="button" data-product-view="detail" aria-pressed="false" data-i18n="画册近照">Catalogue close-up</button>
+          </div>
+          <button type="button" class="text-link" id="product-image-zoom" data-i18n="查看大图">Enlarge</button>
+        </div>
+        <p id="product-image-credit"></p>
       </figcaption>
     </figure>
     <div class="product-copy">
 
-      <h2 id="product-title">SPC wall panels</h2><p id="product-description">SPC core, decorative film and wear layer.</p>
+      <h2 id="product-title">SPC wall panels</h2><div id="product-description"><p>SPC core, decorative film and wear layer.</p></div>
       <dl id="product-details" class="product-details"></dl>
-      <div class="actions"><a href="/keep/#inquiry" class="button button-dark" id="product-enquire" data-i18n="咨询此款样品">Request a sample</a><a href="/keep/finishes/" class="text-link" id="product-action" data-i18n="浏览 SPC 饰面花色">Browse SPC finishes</a></div>
+      
+      <div class="actions">
+        <a class="button button-dark" id="wall-preview-link" href="#wall-preview" data-i18n="预览上墙效果" hidden>Preview in a room</a>
+        <a href="/keep/#inquiry" class="text-link" id="product-enquire" data-i18n="咨询此款样品">Request a sample</a>
+      </div>
+      <nav class="product-section-links" aria-label="Collection details" data-i18n-aria-label="系列详情">
+        <a href="#series-technical" class="text-link" data-i18n="材质、防火与环保">Materials, fire &amp; emissions</a>
+        <a href="#series-specs" class="text-link" id="product-action">Sizes &amp; models</a>
+        <a href="#series-finishes-gallery" class="text-link" data-i18n="花色与样板">Finishes &amp; samples</a>
+        <a href="#series-install" class="text-link" data-i18n="选型与安装">Selection &amp; installation</a>
+      </nav>
     </div>
+    </div>
+    
+      <div id="series-technical-content"></div>
+      <div id="wall-preview" data-whatsapp-url="https://wa.me/8615215986929"></div>
+      <div id="series-guide"></div>
+    
   </div>
 </section>
 <section class="collection-index section-wrap section-space"><div><h2 data-i18n="更多材料">More materials</h2><p data-i18n="直接翻到原版产品画册中的对应系列。">Go directly to the collection in the original product catalogue.</p></div><div class="guide-links"><a data-document="product" data-document-page="26" href="/keep/documents/product-catalog.pdf#page=26"><strong data-i18n="UV 板材">UV boards</strong><span data-i18n="第 26 页">Page 26</span></a><a data-document="product" data-document-page="48" href="/keep/documents/product-catalog.pdf#page=48"><strong data-i18n="户外 PE 板材">Outdoor PE</strong><span data-i18n="第 48 页">Page 48</span></a><a data-document="product" data-document-page="60" href="/keep/documents/product-catalog.pdf#page=60"><strong data-i18n="软石饰面材料">Flexible stone</strong><span data-i18n="第 60 页">Page 60</span></a><a data-document="product" data-document-page="80" href="/keep/documents/product-catalog.pdf#page=80"><strong data-i18n="PU 石材饰面">PU stone</strong><span data-i18n="第 80 页">Page 80</span></a></div></section>
@@ -86,8 +114,15 @@
 <div id="selection-announcement" class="sr-only" role="status" aria-live="polite"></div>
 <noscript><p class="noscript-note" data-i18n="开启 JavaScript 后可浏览动态花色和站内资料，或直接通过 WhatsApp 联系。">Enable JavaScript for interactive finishes and document reading, or contact us directly on WhatsApp.</p></noscript>
 <script src="/keep/catalog.js?v=7ea8b229017b"></script>
-<script src="/keep/app.js?v=8f8e8c66c641"></script>
-<script src="/keep/document-viewer.js?v=62c16185a26b"></script>
+<script src="/keep/series-media.js?v=b9ea9fa738e5"></script>
+    <script src="/keep/series-facts.js?v=cb678f6e345b"></script>
+    <script src="/keep/series-gallery.js?v=9e27f4a58504"></script>
+    <script src="/keep/series-technical.js?v=9c8f5885e53b"></script>
+    <script src="/keep/series-guide.js?v=21ea4821ba96"></script>
+    <script src="/keep/series-finishes.js?v=ff43385c6239"></script>
+    <script src="/keep/wall-preview.js?v=6a88f0115519"></script>
+    <script src="/keep/app.js?v=d6914e92c4db"></script>
+<script src="/keep/document-viewer.js?v=0ca2b18867f6"></script>
 
 </body>
 </html>

@@ -6,6 +6,8 @@
   const known = Object.freeze({
     product: { title: '产品系列画册', pdf: "/keep/documents/product-catalog.pdf" },
     finish: { title: 'SPC 饰面花色画册', pdf: "/keep/documents/finish-catalog.pdf" },
+    interior: { title: '众诚合内装饰墙板产品手册', pdf: "/keep/documents/interior-wall-panels.pdf" },
+    'spc-fire': { title: 'SPC 石晶墙板燃烧性能检测报告', pdf: "/keep/documents/spc-fire-report.pdf" },
     fire: { title: '碳晶大板燃烧性能检测报告', pdf: "/keep/documents/fire-report.pdf" },
     formaldehyde: { title: '碳晶大板甲醛释放量检测报告', pdf: "/keep/documents/formaldehyde-report.pdf" },
   });
@@ -127,7 +129,7 @@
     if (!manifestPromise) {
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), LOAD_TIMEOUT_MS);
-      manifestPromise = fetch("/keep/documents/manifest.json", { credentials: 'same-origin', cache: force ? 'reload' : 'default', signal: controller.signal })
+      manifestPromise = fetch("/keep/documents/manifest.json", { credentials: 'same-origin', cache: force ? 'reload' : 'no-cache', signal: controller.signal })
         .then(response => { if (!response.ok) throw new Error('Manifest unavailable'); return response.json(); })
         .then(validateManifest)
         .catch(error => { manifestPromise = null; throw error; })

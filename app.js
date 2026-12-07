@@ -47,6 +47,37 @@
   function saveSelection(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(selectedIds));}catch{announce('选样清单已更新；当前浏览器无法保存，关闭页面后可能丢失。');}}
   function renderProductImage(product) {
     const sample = samples[product.id];
+    const language = window.SoyaI18n?.language || 'en';
+    const figure = $('.product-figure');
+    const credit = $('#product-image-credit');
+    const zoom = $('#product-image-zoom');
+    const media = credit && zoom && window.SeriesMedia?.get(product.id, productView, language);
+    if (media) {
+      const image = $('#product-image');
+      if (media.srcset) {
+        image.sizes = '(max-width: 740px) 90vw, (max-width: 1500px) 47vw, 680px';
+        image.srcset = media.srcset;
+      } else {
+        image.removeAttribute('srcset');
+        image.removeAttribute('sizes');
+      }
+      image.src = media.src;
+      image.width = media.width;
+      image.height = media.height;
+      image.alt = t(product.title) + ' · ' + media.credit;
+      figure.dataset.enhanced = '';
+      figure.dataset.view = productView;
+      credit.textContent = media.credit;
+      zoom.onclick = () => window.SeriesGuide.openImage(media.full || media.src, t(product.title), media.credit, zoom);
+      $$('.view-switch button').forEach(button => {
+        button.setAttribute('aria-pressed', String(button.dataset.productView === productView));
+      });
+      return;
+    }
+    if (figure.hasAttribute('data-enhanced')) {
+      figure.removeAttribute('data-enhanced');
+      $('#product-image').removeAttribute('srcset');
+    }
     const showingSample = sample && productView === 'sample';
     const image = $('#product-image');
     image.src = assetPath(showingSample ? sample.image : product.image);
@@ -71,10 +102,25 @@
     panel.setAttribute('aria-labelledby', 'tab-' + id);
     renderProductImage(product);
     setText('#product-title', product.title);
-    setText('#product-description', product.description);
-    $('#product-details').replaceChildren(...product.details.map(([label,value]) => {
+    const language = window.SoyaI18n?.language || 'en';
+    const facts = window.SeriesFacts?.[id];
+    const description = document.createElement('p');
+    description.textContent = facts?.copy[language] || t(product.description);
+    const introduction = $('#product-description');
+    introduction.replaceChildren(description);
+    if (facts?.application) {
+      const application = document.createElement('p');
+      application.textContent = facts.application[language];
+      introduction.append(application);
+    }
+    const local = value => typeof value === 'object' ? value[language] : t(value);
+    $('#product-details').replaceChildren(...(facts?.highlights || product.details).map(([label,value]) => {
       const row = element('div');
-      row.append(element('dt','',label),element('dd','',value));
+      const term = document.createElement('dt');
+      const definition = document.createElement('dd');
+      term.textContent = local(label);
+      definition.textContent = local(value);
+      row.append(term, definition);
       return row;
     }));
     const enquiry = new URL("/keep/#inquiry", location.origin);
@@ -85,7 +131,11 @@
     delete link.dataset.documentPage;
     link.dataset.i18n = product.actionLabel;
     link.textContent = t(product.actionLabel);
-    if (product.action.startsWith('#')) {
+    if (facts) {
+      link.href = '#series-specs';
+      delete link.dataset.i18n;
+      link.textContent = language === 'zh' ? '规格与型号' : 'Sizes & models';
+    } else if (product.action.startsWith('#')) {
       link.href = ({'#finishes':"/keep/finishes/",'#contact':"/keep/#inquiry",'#collections':"/keep/products/",'#spaces':"/keep/spaces/",'#quality':"/keep/quality/"})[product.action] || "/keep/products/";
     } else {
       link.href = allowedAction(product.action) ? assetPath(product.action) : "/keep/documents/product-catalog.pdf";
@@ -95,6 +145,10 @@
       const page = product.action.match(/#page=(\d+)/);
       if (page) link.dataset.documentPage = page[1];
     }
+    window.SeriesGuide?.render($('#series-guide'), id, language, $('#series-technical-content'));
+    const canPreview = window.WallPreview?.render($('#wall-preview'), product, language);
+    const previewLink = $('#wall-preview-link');
+    if (previewLink) previewLink.hidden = !canPreview;
   }
   function renderProducts() {
     const tablist = $('.product-tabs');
@@ -125,9 +179,17 @@
       card.href = "/keep/products/?series=" + encodeURIComponent(product.id);
       const frame = element('div','product-preview-image');
       const img = element('img');
-      img.src = assetPath(sample?.studio || sample?.image || product.image);
-      if (sample?.studio) img.className = 'studio-preview';
-      img.alt = t(sample?.studio ? '基于画册样图制作的'+product.title+'产品展示图' : sample?.alt || product.alt);
+      const media = window.SeriesMedia?.get(product.id, 'sample', window.SoyaI18n?.language);
+      img.src = media?.src || assetPath(sample?.studio || sample?.image || product.image);
+      if (media) {
+        img.className = 'studio-preview series-studio-preview';
+        img.srcset = media.srcset;
+        img.sizes = '(max-width: 740px) 44vw, 320px';
+      } else if (sample?.studio) {
+        img.className = 'studio-preview';
+      }
+      img.alt = media ? t(product.title) + ' · ' + media.credit
+        : t(sample?.studio ? '基于画册样图制作的'+product.title+'产品展示图' : sample?.alt || product.alt);
       img.loading = 'lazy';
       img.decoding = 'async';
       img.width = 640;

@@ -480,3 +480,13 @@ noscript { display: block; padding: 16px var(--gutter); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0s !important; animation-duration: 0s !important; }
 }
+
+@media (min-width: 941px) {
+  .quality-grid--reports { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .quality-grid--reports .report-card + .report-card { padding-right: 8%; }
+}
+@media (max-width: 940px) {
+  .quality-grid--reports { grid-template-columns: 1fr; }
+  .quality-grid--reports .report-card { padding: 24px 0; }
+  .quality-grid--reports .report-card + .report-card { border-top: 1px solid var(--line); border-left: 0; }
+}
