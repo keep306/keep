@@ -22,21 +22,22 @@ test('Pages routes, scripts and images stay under /keep and resolve to exported 
       await fs.access(new URL(local,out));
     }
   }
-  for(const name of ['app.js','document-viewer.js','hero-carousel.js','whatsapp.js'])parse(await read(name),{ecmaVersion:'latest'});
+  for(const name of ['app.js','document-viewer.js','hero-carousel.js','whatsapp.js','series-guide.js','series-media.js','series-facts.js','series-gallery.js','series-technical.js','series-finishes.js','wall-preview.js'])parse(await read(name),{ecmaVersion:'latest'});
   const app=await read('app.js'),reader=await read('document-viewer.js');
   assert.ok(app.includes('fetchJSON("/keep/catalog.json",'),'Static catalogue URL');
   assert.match(app,/image\.split\('\/'\)/);
   assert.ok(app.includes("'#finishes':\"/keep/finishes/\""),'Product finish button stays under project path');
   assert.doesNotMatch(app,/\/api\/inquiries|method:'POST'/);
   assert.match(reader,/\.pdf\.split\('\/'\)/);
-  for(const id of ['product','finish','fire','formaldehyde'])assert.match(reader,new RegExp('/keep/documents/'+({product:'product-catalog',finish:'finish-catalog',fire:'fire-report',formaldehyde:'formaldehyde-report'}[id])+'.pdf'));
+  for(const id of ['product','finish','fire','formaldehyde','spc-fire'])assert.match(reader,new RegExp('/keep/documents/'+({product:'product-catalog',finish:'finish-catalog',fire:'fire-report',formaldehyde:'formaldehyde-report','spc-fire':'spc-fire-report'}[id])+'.pdf'));
   assert.match(reader,/`\/keep\/documents\/pages\/\$\{id\}/);
   await assert.rejects(()=>fs.access(new URL('admin.js',out)));
 });
 
-test('all 102 document pages and four PDFs are included, with public catalogue data only',async()=>{
+test('all 140 document pages and six PDFs are included, with public catalogue data only',async()=>{
   const manifest=JSON.parse(await read('documents/manifest.json'));
-  assert.equal(Object.keys(manifest).length,4);
+  assert.equal(Object.keys(manifest).length,6);
+  assert.equal(manifest.interior.pageCount,33);
   let count=0;
   for(const item of Object.values(manifest)){
     assert.equal(item.pages.length,item.pageCount);
@@ -46,7 +47,7 @@ test('all 102 document pages and four PDFs are included, with public catalogue d
     }
     count+=item.pageCount;
   }
-  assert.equal(count,102);
+  assert.equal(count,140);
   const catalog=JSON.parse(await read('catalog.json'));
   assert.deepEqual(Object.keys(catalog).sort(),['products','settings','swatches']);
   assert.equal(catalog.swatches.length,24);

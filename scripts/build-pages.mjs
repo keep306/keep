@@ -57,7 +57,19 @@ await fs.writeFile(manifestPath,JSON.stringify(manifest));
 const catalog={};for(const name of ['products','swatches','settings'])catalog[name]=JSON.parse(await fs.readFile(path.join(root,'content',name+'.json'),'utf8'));
 catalog.products=catalog.products.filter(x=>x.visible!==false);catalog.swatches=catalog.swatches.filter(x=>x.visible!==false);
 await fs.writeFile(path.join(out,'catalog.json'),JSON.stringify(catalog));
-for(const file of ['whatsapp.js','whatsapp.css'])await fs.copyFile(path.join(root,'pages',file),path.join(out,file));
+for (const file of [
+  'whatsapp.js', 'whatsapp.css', 'series-guide.js', 'series-guide.css',
+  'series-media.js', 'series-media.css', 'series-facts.js', 'series-gallery.js', 'series-technical.js',
+  'series-finishes.js', 'wall-preview.js', 'wall-preview.css',
+]) {
+  await fs.copyFile(path.join(root, 'pages', file), path.join(out, file));
+}
+for (const directory of [
+  'room-scenes', 'finish-previews', 'panel-sections', 'series-studio',
+  'series-details', 'catalogue-finishes', 'catalogue-scenes',
+]) {
+  await fs.cp(path.join(root, 'pages/assets', directory), path.join(out, 'assets', directory), {recursive:true});
+}
 
 const whatsapp = new URL(catalog.settings.socials.whatsapp);
 if (whatsapp.protocol !== 'https:' || whatsapp.hostname !== 'wa.me' || !/^\/\d+$/.test(whatsapp.pathname)) {
@@ -92,6 +104,53 @@ for(const name of ['home','products','finishes','spaces','quality']){
   for(const [before,after] of replacements)html=html.replaceAll(before,after);
   html=html.replace(/<a\b[^>]*href="\/admin"[^>]*>[\s\S]*?<\/a>/g,'');
   if(name==='home')html=html.replace('</head>','<link rel="stylesheet" href="/whatsapp.css"><script src="/whatsapp.js" defer></script></head>');
+  if (name === 'home' || name === 'products') {
+    html = html.replace('</head>', '<link rel="stylesheet" href="/series-media.css"></head>');
+    html = html.replace('<script src="/app.js"></script>', '<script src="/series-media.js"></script><script src="/app.js"></script>');
+  }
+  if (name === 'products') {
+    html = html.replace('</head>', `
+      <link rel="stylesheet" href="/series-guide.css">
+      <link rel="stylesheet" href="/wall-preview.css">
+    </head>`);
+    html = html.replace(/<img id="product-image"[^>]*>/,
+      '<img id="product-image" src="/assets/series-studio/spc-768.jpg" alt="SPC wall panel samples" width="1536" height="1024" fetchpriority="high">');
+    html = html.replace(/<figcaption class="view-switch"[\s\S]*?<\/figcaption>/, `
+      <figcaption>
+        <div class="product-gallery-controls">
+          <div class="view-switch" role="group" aria-label="Product images" data-i18n-aria-label="产品图片视图">
+            <button type="button" data-product-view="sample" aria-pressed="true" data-i18n="板材样品">Material sample</button>
+            <button type="button" data-product-view="detail" aria-pressed="false" data-i18n="画册近照">Catalogue close-up</button>
+          </div>
+          <button type="button" class="text-link" id="product-image-zoom" data-i18n="查看大图">Enlarge</button>
+        </div>
+        <p id="product-image-credit"></p>
+      </figcaption>`);
+    html = html.replace(/<!-- product-actions:start -->[\s\S]*?<!-- product-actions:end -->/, `
+      <div class="actions">
+        <a class="button button-dark" id="wall-preview-link" href="#wall-preview" data-i18n="预览上墙效果" hidden>Preview in a room</a>
+        <a href="/#inquiry" class="text-link" id="product-enquire" data-i18n="咨询此款样品">Request a sample</a>
+      </div>
+      <nav class="product-section-links" aria-label="Collection details" data-i18n-aria-label="系列详情">
+        <a href="#series-technical" class="text-link" data-i18n="材质、防火与环保">Materials, fire &amp; emissions</a>
+        <a href="#series-specs" class="text-link" id="product-action">Sizes &amp; models</a>
+        <a href="#series-finishes-gallery" class="text-link" data-i18n="花色与样板">Finishes &amp; samples</a>
+        <a href="#series-install" class="text-link" data-i18n="选型与安装">Selection &amp; installation</a>
+      </nav>`);
+    html = html.replace('<!-- product-experience:content -->', `
+      <div id="series-technical-content"></div>
+      <div id="wall-preview" data-whatsapp-url="${whatsapp.origin + whatsapp.pathname}"></div>
+      <div id="series-guide"></div>
+    `);
+    html = html.replace('<script src="/app.js"></script>', `
+    <script src="/series-facts.js"></script>
+    <script src="/series-gallery.js"></script>
+    <script src="/series-technical.js"></script>
+    <script src="/series-guide.js"></script>
+    <script src="/series-finishes.js"></script>
+    <script src="/wall-preview.js"></script>
+    <script src="/app.js"></script>`);
+  }
   html=html.replace(/\b(href|src|data-hero-src|data-hero-fallback|data-hero-link)="(\/(?!\/)[^"]*)"/g,(_,attribute,value)=>attribute+'="'+(value.startsWith('/whatsapp.')?base+value:relocate(value))+'"');
   // Other root-level stylesheet/script paths are also local to the project site.
   html=html.replace(/\b(href|src)="(\/(?!\/)[^"]*)"/g,(match,attribute,value)=>value.startsWith(base+'/')?match:attribute+'="'+base+value+'"');
@@ -103,4 +162,5 @@ for(const name of ['home','products','finishes','spaces','quality']){
   const dir=name==='home'?out:path.join(out,name);await fs.mkdir(dir,{recursive:true});await fs.writeFile(path.join(dir,'index.html'),html);
 }
 await fs.writeFile(path.join(out,'.nojekyll'),'');
-console.log(`Built GitHub Pages: ${base||'/'} · 5 pages · ${catalog.swatches.length} finishes · 102 document pages · WhatsApp enquiries`);
+const documentPages = Object.values(manifest).reduce((count, document) => count + document.pageCount, 0);
+console.log(`Built GitHub Pages: ${base||'/'} · 5 pages · ${catalog.swatches.length} finishes · ${documentPages} document pages · WhatsApp enquiries`);

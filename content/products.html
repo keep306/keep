@@ -45,7 +45,8 @@
 <section class="collections section-wrap" id="collections" aria-label="Product collections" data-i18n-aria-label="板材产品系列">
   <div class="product-tabs" role="tablist" aria-label="Choose a collection" data-i18n-aria-label="选择产品系列"><button role="tab" type="button" id="tab-spc" data-product="spc" aria-selected="true" aria-controls="product-panel" tabindex="0" data-i18n="SPC 墙板">SPC panels</button><button role="tab" type="button" id="tab-carbon" data-product="carbon" aria-selected="false" aria-controls="product-panel" tabindex="-1" data-i18n="碳晶板材">Carbon crystal</button><button role="tab" type="button" id="tab-grille" data-product="grille" aria-selected="false" aria-controls="product-panel" tabindex="-1" data-i18n="格栅与墙板系列">Grilles &amp; wall panels</button><button role="tab" type="button" id="tab-art" data-product="art" aria-selected="false" aria-controls="product-panel" tabindex="-1" data-i18n="吸音板">Acoustic panels</button></div>
   <p id="products-empty" hidden data-i18n="请在产品画册中查看可选系列。">Browse the product catalogue for available collections.</p>
-  <div class="product-feature" id="product-panel" role="tabpanel" tabindex="0" aria-labelledby="tab-spc">
+  <div id="product-panel" role="tabpanel" tabindex="0" aria-labelledby="tab-spc">
+    <div class="product-feature">
     <figure class="product-figure">
       <div class="product-image-wrap"><img id="product-image" src="/assets/material-spc-stack.jpg" alt="Stack of SPC wall panel samples" width="904" height="1253" fetchpriority="high"></div>
       <figcaption class="view-switch" role="group" aria-label="Product image view" data-i18n-aria-label="产品图片视图">
@@ -54,10 +55,14 @@
     </figure>
     <div class="product-copy">
 
-      <h2 id="product-title">SPC wall panels</h2><p id="product-description">SPC core, decorative film and wear layer.</p>
+      <h2 id="product-title">SPC wall panels</h2><div id="product-description"><p>SPC core, decorative film and wear layer.</p></div>
       <dl id="product-details" class="product-details"></dl>
+      <!-- product-actions:start -->
       <div class="actions"><a href="/#inquiry" class="button button-dark" id="product-enquire" data-i18n="咨询此款样品">Request a sample</a><a href="/finishes" class="text-link" id="product-action" data-i18n="浏览 SPC 饰面花色">Browse SPC finishes</a></div>
+      <!-- product-actions:end -->
     </div>
+    </div>
+    <!-- product-experience:content -->
   </div>
 </section>
 <section class="collection-index section-wrap section-space"><div><h2 data-i18n="更多材料">More materials</h2><p data-i18n="直接翻到原版产品画册中的对应系列。">Go directly to the collection in the original product catalogue.</p></div><div class="guide-links"><a data-document="product" data-document-page="26" href="/documents/product-catalog.pdf#page=26"><strong data-i18n="UV 板材">UV boards</strong><span data-i18n="第 26 页">Page 26</span></a><a data-document="product" data-document-page="48" href="/documents/product-catalog.pdf#page=48"><strong data-i18n="户外 PE 板材">Outdoor PE</strong><span data-i18n="第 48 页">Page 48</span></a><a data-document="product" data-document-page="60" href="/documents/product-catalog.pdf#page=60"><strong data-i18n="软石饰面材料">Flexible stone</strong><span data-i18n="第 60 页">Page 60</span></a><a data-document="product" data-document-page="80" href="/documents/product-catalog.pdf#page=80"><strong data-i18n="PU 石材饰面">PU stone</strong><span data-i18n="第 80 页">Page 80</span></a></div></section>
